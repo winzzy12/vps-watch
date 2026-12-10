@@ -1,0 +1,52 @@
+{
+  "interval": 60,
+  "timeout": 5,
+  "down_after": 3,
+  "up_after": 2,
+  "retries": 1,
+  "startup_grace": 120,
+  "heartbeat_hours": 6,
+  "notify_startup": true,
+  "commands": {
+    "enabled": true
+  },
+  "targets": [
+    {
+      "name": "vps-jakarta",
+      "host": "192.0.2.10",
+      "icmp": true,
+      "tcp": [
+        22
+      ]
+    },
+    {
+      "name": "vps-singapore",
+      "host": "198.51.100.20",
+      "icmp": true,
+      "tcp": [
+        22,
+        443
+      ]
+    },
+    {
+      "name": "website-prod",
+      "host": "203.0.113.30",
+      "icmp": true,
+      "tcp": [
+        22,
+        80,
+        443
+      ],
+      "http": "https://example.com/"
+    },
+    {
+      "name": "node-icmp-only",
+      "host": "192.0.2.40",
+      "icmp": true,
+      "tcp": []
+    }
+  ],
+  "bot_token": "GANTI_DENGAN_TOKEN_BOTFATHER",
+  "chat_id": "GANTI_DENGAN_CHAT_ID",
+  "topic_id": null
+}

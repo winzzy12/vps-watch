@@ -1,0 +1,21 @@
+# --- secrets / runtime state: JANGAN pernah di-commit ---
+config.json
+config.json.tmp
+state.json
+state.json.tmp
+
+# daftar VPS pribadi (dipakai sync_from_list.py)
+listvps.md
+listvps.txt
+
+# runtime
+__pycache__/
+*.py[cod]
+*.log
+*.bak
+*.tar.gz
+
+# editor / os
+.vscode/
+.idea/
+.DS_Store

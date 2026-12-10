@@ -1,0 +1,24 @@
+[Unit]
+Description=VPS Watch - uptime monitor multi-VPS + Telegram alert
+Documentation=file:///opt/vps-watch/README.md
+After=network-online.target tailscaled.service
+Wants=network-online.target
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/vps-watch
+ExecStart=/usr/bin/python3 /opt/vps-watch/vps_watch.py
+Restart=always
+RestartSec=10
+User=root
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=vps-watch
+ProtectSystem=strict
+ReadWritePaths=/opt/vps-watch
+PrivateTmp=true
+ProtectHome=true
+
+[Install]
+WantedBy=multi-user.target
